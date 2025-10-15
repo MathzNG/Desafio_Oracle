@@ -49,13 +49,18 @@ import java.util.Scanner;
 
                    System.out.println("Saldo atual: R$" + saldoAtual);
                }
+
                if (operacao == 3) {
                    System.out.println("Informe o valor a transferir?");
                    transferencia = leitura.nextInt();
 
-                   saldoAtual = saldoAtual - transferencia;
-
-                   System.out.println("Saldo atual: R$" + saldoAtual);
+                   if (transferencia > saldoAtual) {
+                       System.out.println("Saldo atual insuficiente!");
+                   }
+                   else {
+                       saldoAtual = saldoAtual - transferencia;
+                       System.out.println("Saldo atual: R$" + saldoAtual);
+                   }
                }
 
            }
